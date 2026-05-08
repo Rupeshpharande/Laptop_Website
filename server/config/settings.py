@@ -12,20 +12,24 @@ SECRET_KEY = os.getenv('SECRET_KEY')
 
 AUTH_USER_MODEL = 'users.User'
 
-DEBUG = os.getenv("DEBUG", "False") == "True"
 ALLOWED_HOSTS = ["*", "your-app-name.onrender.com"]
-
-load_dotenv()
 
 DATABASE_URL = os.getenv("DATABASE_URL")
 
 DATABASES = {
-    'default': dj_database_url.config(
-        default=DATABASE_URL or "postgresql://laptopshop_db_user:UTAuobfEC9qWPGcCXFx29smHiDEtc4mr@dpg-d46dto6r433s73ckl59g-a.oregon-postgres.render.com/laptopshop_db",
-        conn_max_age=600,
-        ssl_require=os.getenv("RENDER", "false").lower() == "true"
-    )
+    'default': {
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'shoesdb',
+        'USER': 'root',
+        'PASSWORD':'root',
+        'HOST': 'localhost',
+        'PORT': '3306',
+    }
+    
 }
+
+    
+
 
 
 INSTALLED_APPS = [
@@ -155,3 +159,6 @@ STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 if os.getenv("RENDER") != "true":
     load_dotenv()
 
+# Add at the bottom of settings.py
+LOGIN_URL = '/admin/login/'
+LOGIN_REDIRECT_URL = '/admin/'
